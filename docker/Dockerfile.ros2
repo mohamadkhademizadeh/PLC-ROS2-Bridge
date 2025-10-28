@@ -1,0 +1,8 @@
+FROM osrf/ros:humble-desktop
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip python3-colcon-common-extensions && rm -rf /var/lib/apt/lists/*
+RUN pip3 install --no-cache-dir pymodbus rclpy pyyaml
+WORKDIR /ws
+COPY . /ws
+RUN . /opt/ros/humble/setup.sh && colcon build --symlink-install
+SHELL ["/bin/bash","-c"]
+CMD source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && ros2 launch plc_bridge plc_bridge.launch.py

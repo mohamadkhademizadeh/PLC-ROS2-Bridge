@@ -1,0 +1,23 @@
+plc:
+  host: 127.0.0.1
+  port: 502
+poll:
+  period_ms: 200
+tags:
+  - name: temp_c
+    type: float32
+    source: holding
+    address: 0
+    scale: 0.1
+    topic: /plc/temp_c
+  - name: motor_on
+    type: bool
+    source: coil
+    address: 1
+    topic: /plc/motor_on
+  - name: speed_rpm
+    type: uint16
+    source: input
+    address: 2
+    scale: 1.0
+    topic: /plc/speed_rpm
